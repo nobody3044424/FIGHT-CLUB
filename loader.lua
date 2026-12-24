@@ -3,7 +3,7 @@
 -- ============================================================
 
 local WORKER            = "https://iraklis-gate.iraklisvlachos90.workers.dev/get"
-local SESSION_SECONDS   = 3 * 3600
+local SESSION_SECONDS = 60
 local KEYFILE           = "iraklis_key.txt"
 local KEY_PAGE          = "https://work.ink/2RsH/key-system"
 
