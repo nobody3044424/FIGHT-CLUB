@@ -3,7 +3,7 @@
 -- ============================================================
 
 local WORKER            = "https://iraklis-gate.iraklisvlachos90.workers.dev/get"
-local SESSION_SECONDS = 3 * 3600
+local SESSION_SECONDS   = 3 * 3600
 local KEYFILE           = "iraklis_key.txt"
 local KEY_PAGE          = "https://work.ink/2RsH/key-system"
 
@@ -80,6 +80,8 @@ local function runWith(key)
     if not ok then return false, body end
     local chunk, err = loadstring(body)
     if not chunk then return false, "loadstring failed: " .. tostring(err) end
+    getgenv().IraklisKey = key
+    getgenv().IraklisUID = tostring(LP.UserId)
     chunk()
     return true, "loaded"
 end
